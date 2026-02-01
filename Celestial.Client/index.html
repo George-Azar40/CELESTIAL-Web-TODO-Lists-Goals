@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celestial | Cosmic Task Orchestrator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark glass-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-stars me-2"></i>CELESTIAL
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <!-- Protected Links -->
+                    <li class="nav-item protected-link"><a class="nav-link px-3" href="#"
+                            id="nav-dashboard">Dashboard</a></li>
+                    <li class="nav-item protected-link"><a class="nav-link px-3" href="#" id="nav-goals">Goals</a></li>
+                    <li class="nav-item protected-link"><a class="nav-link px-3" href="#" id="nav-tasks">Tasks</a></li>
+                    <li class="nav-item protected-link"><a class="nav-link px-3" href="#"
+                            id="nav-mission-control">Mission Control</a></li>
+                    <li class="nav-item protected-link"><a class="nav-link px-3" href="#" id="nav-profile">Profile</a>
+                    </li>
+
+                    <!-- Auth Controls -->
+                    <li class="nav-item ms-lg-4 d-flex align-items-center gap-2">
+                        <div id="auth-buttons" class="d-flex gap-2">
+                            <button class="btn btn-outline-primary btn-sm px-3" data-bs-toggle="modal"
+                                data-bs-target="#loginModal">Sign In</button>
+                            <button class="btn btn-celestial btn-sm px-3" data-bs-toggle="modal"
+                                data-bs-target="#registerModal">Launch Account</button>
+                        </div>
+                        <button class="btn btn-outline-info btn-sm px-3" id="btn-logout" style="display:none;">Leave
+                            Station</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <header class="text-center mb-5 fade-in">
+            <h1 class="display-3 fw-bold text-gradient">Your Cosmic Journey</h1>
+            <p class="lead text-light-50">Orchestrate your tasks across the galaxy.</p>
+        </header>
+
+        <section id="dashboard-section" class="section-active">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card stat-card p-4 text-center">
+                        <i class="bi bi-bullseye fs-1 text-primary mb-2"></i>
+                        <h3 id="goal-count">0</h3>
+                        <p class="text-muted mb-0">Active Goals</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card stat-card p-4 text-center">
+                        <i class="bi bi-list-check fs-1 text-info mb-2"></i>
+                        <h3 id="task-count">0</h3>
+                        <p class="text-muted mb-0">Total Tasks</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card stat-card p-4 text-center">
+                        <i class="bi bi-check2-circle fs-1 text-success mb-2"></i>
+                        <h3 id="completion-rate">0%</h3>
+                        <p class="text-muted mb-0">Completion Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5 g-4">
+                <div class="col-lg-8">
+                    <div class="glass-card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="mb-0">Recent Tasks</h4>
+                            <button class="btn btn-sm btn-outline-light" onclick="showSection('tasks')">View
+                                All</button>
+                        </div>
+                        <div id="recent-tasks-list" class="task-list">
+                            <!-- Tasks will be injected here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="glass-card p-4 h-100">
+                        <h4 class="mb-4">Star Chart</h4>
+                        <div id="star-chart"
+                            class="star-chart-container py-4 d-flex justify-content-around align-items-end"
+                            style="height: 200px;">
+                            <!-- Chart bars will be injected here -->
+                        </div>
+                        <div class="d-flex justify-content-around mt-2 small text-muted">
+                            <span>High</span>
+                            <span>Med</span>
+                            <span>Low</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="glass-card p-4 h-100">
+                        <h4 class="mb-4">Current Goal</h4>
+                        <div id="featured-goal" class="featured-goal text-center py-4">
+                            <!-- Featured goal will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="goals-section" class="d-none">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Celestial Goals</h2>
+                <button class="btn btn-celestial" data-bs-toggle="modal" data-bs-target="#goalModal">
+                    <i class="bi bi-plus-lg me-2"></i>New Goal
+                </button>
+            </div>
+            <div class="row g-4" id="goals-list">
+                <!-- Goals will be injected here -->
+            </div>
+        </section>
+
+        <section id="tasks-section" class="d-none">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Tasks & Missions</h2>
+                <button class="btn btn-celestial" data-bs-toggle="modal" data-bs-target="#taskModal">
+                    <i class="bi bi-plus-lg me-2"></i>Add Task
+                </button>
+            </div>
+            <div class="glass-card p-0 overflow-hidden">
+                <table class="table table-dark table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Mission</th>
+                            <th>Priority</th>
+                            <th>Goal</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasks-table-body">
+                        <!-- Tasks will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="mission-control-section" class="d-none">
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <div class="glass-card p-5 h-100">
+                        <h2 class="mb-4"><i class="bi bi-broadcast me-3 text-info"></i>Signal the Commander</h2>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Frequency (Email)</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-celestial w-100">Establish Link</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="glass-card p-5 h-100">
+                        <h2 class="mb-4"><i class="bi bi-exclamation-triangle me-3 text-warning"></i>Log Anomaly</h2>
+                        <form id="reportForm">
+                            <div class="mb-3">
+                                <label class="form-label">Anomaly Type</label>
+                                <select class="form-select">
+                                    <option>System Bug</option>
+                                    <option>Visual Glitch</option>
+                                    <option>Performance Drift</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Severity</label>
+                                <div class="d-flex gap-3 mt-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="severity" checked>
+                                        <label class="form-check-label">Minor</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="severity">
+                                        <label class="form-check-label">Critical</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Log Details</label>
+                                <textarea class="form-control" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-outline-warning w-100">File Report</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile-section" class="d-none">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card profile-card overflow-hidden">
+                        <div class="profile-header p-5 text-center">
+                            <div class="astronaut-avatar mb-4 mx-auto">
+                                <i class="bi bi-person-bounding-box display-1"></i>
+                            </div>
+                            <h2 class="display-5 fw-bold text-gradient mb-0">George Azar</h2>
+                            <p class="lead text-info mb-4">Mission Commander</p>
+                            <div class="d-flex justify-content-center gap-4">
+                                <span><i class="bi bi-geo-alt me-2"></i>Palestine</span>
+                                <span><i class="bi bi-building me-2"></i>AAUP</span>
+                            </div>
+                        </div>
+                        <div class="profile-body p-5 pt-0">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="glass-card p-4 bg-transparent">
+                                        <h5 class="text-primary"><i class="bi bi-mortarboard me-2"></i>Education</h5>
+                                        <p class="mb-0">Student At Arab American University</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="glass-card p-4 bg-transparent">
+                                        <h5 class="text-success"><i class="bi bi-code-slash me-2"></i>Expertise</h5>
+                                        <p class="mb-0">Full Stack Developer</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 p-4 glass-card bg-transparent text-center">
+                                <p class="mb-0 text-info fst-italic">"Orchestrating the cosmic threads of technology in
+                                    Palestine."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal fade glass-modal" id="goalModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content glass-card">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Establish New Goal</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="goalForm">
+                        <div class="mb-3">
+                            <label class="form-label">Goal Title</label>
+                            <input type="text" class="form-control" name="title" required
+                                placeholder="e.g. Master the Cosmos">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" name="description" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Target Date</label>
+                            <input type="date" class="form-control" name="targetDate" required>
+                        </div>
+                        <button type="submit" class="btn btn-celestial w-100 mt-3">Launch Goal</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade glass-modal" id="taskModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content glass-card">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">New Mission Parameters</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="taskForm">
+                        <div class="mb-3">
+                            <label class="form-label">Mission Title</label>
+                            <input type="text" class="form-control" name="title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Details</label>
+                            <textarea class="form-control" name="description" rows="2"></textarea>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label class="form-label">Priority</label>
+                                <select class="form-select" name="priority">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Relate to Goal</label>
+                                <select class="form-select" name="goalId" id="taskGoalId">
+                                    <option value="">None</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-celestial w-100 mt-3">Deploy Mission</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <!-- Login Modal -->
+    <div class="modal fade glass-modal" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Enter Station (Sign In)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control" name="username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Sequence (Password)</label>
+                            <input type="password" class="form-control" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-celestial w-100">Initialize Connection</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade glass-modal" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create Astronaut Profile</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label class="form-label">Callsign (Username)</label>
+                            <input type="text" class="form-control" name="username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" name="fullName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Sequence (Password)</label>
+                            <input type="password" class="form-control" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Establish Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="star-signals" class="position-fixed bottom-0 end-0 p-4" style="z-index: 9999;"></div>
+</body>
+
+</html>
